@@ -9,15 +9,6 @@ public abstract class StudioScreen extends Screen {
         super(title);
     }
 
-    // Screen has already blurred the world in the preceding render stratum.
-    @Override
-    protected void extractMenuBackground(GuiGraphicsExtractor graphics) {
-        var visual = de.resourcebuilder.StudioSettings.S.visual;
-        StudioBackdrop.drawProfile(graphics, visual.menuImage, 0, 0, width, height);
-        int alpha = (int) Math.round(255 * visual.menuOpacity);
-        graphics.fill(0, 0, width, height, (alpha << 24) | visual.menuTint);
-    }
-
     static void rounded(
             GuiGraphicsExtractor g, int x, int y, int right, int bottom, int radius, int color) {
         int r = Math.min(radius, Math.min(right - x, bottom - y) / 2);

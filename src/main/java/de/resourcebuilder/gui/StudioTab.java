@@ -5,15 +5,12 @@ import de.resourcebuilder.category.PvPItem;
 enum StudioTab {
   ITEMS("Items", PvPItem.CRYSTALS),
   ARMOR("Armor", PvPItem.DIAMOND_ARMOR),
-  SETS("3D Sets", null),
   HOTBAR("Hotbar", PvPItem.HUD),
   VITALS("Vitals", PvPItem.HEARTS),
   SKY("Sky", PvPItem.SKY),
   FONT("Font", PvPItem.FONT),
   CROSSHAIR("Crosshair", PvPItem.CROSSHAIR),
   EFFECTS("Effects", PvPItem.CRIT_PARTICLES),
-  VISUALS("Visuals", null),
-  MACE("Mace FX", null),
   KILLS("Kill Effects", null),
   SOUNDS("Sounds", PvPItem.SOUND_MACE);
 

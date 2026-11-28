@@ -98,26 +98,19 @@ public final class TextureStudioScreen extends StudioScreen {
     }
 
     addRenderableWidget(new StudioButton(right - 65, bottom - 23, 58, 16, "Done", this::onClose));
-    if (tab == StudioTab.KILLS || tab == StudioTab.MACE) {
+    if (tab == StudioTab.KILLS) {
       search = null;
       int cardWidth = (right - gridX - 8) / 3;
       int cardHeight = Math.min(100, (bottom - 36 - gridY) / 2);
-      String[] modes = tab == StudioTab.KILLS ? KillEffectCard.MODES : MaceEffectCard.MODES;
+      String[] modes = KillEffectCard.MODES;
       for (int i = 0; i < modes.length; i++) {
         addRenderableWidget(
-            tab == StudioTab.KILLS
-                ? new KillEffectCard(
-                    gridX + (i % 3) * cardWidth,
-                    gridY + (i / 3) * (cardHeight + 4),
-                    cardWidth - 4,
-                    cardHeight,
-                    modes[i])
-                : new MaceEffectCard(
-                    gridX + (i % 3) * cardWidth,
-                    gridY + (i / 3) * (cardHeight + 4),
-                    cardWidth - 4,
-                    cardHeight,
-                    modes[i]));
+            new KillEffectCard(
+                gridX + (i % 3) * cardWidth,
+                gridY + (i / 3) * (cardHeight + 4),
+                cardWidth - 4,
+                cardHeight,
+                modes[i]));
       }
       addRenderableWidget(
           new StudioButton(
@@ -125,28 +118,24 @@ public final class TextureStudioScreen extends StudioScreen {
               toolbarY,
               106,
               17,
-              (tab == StudioTab.KILLS ? "Finisher" : "Mace")
-                  + " sound · "
-                  + ((tab == StudioTab.KILLS ? S.finisherSounds : S.maceSounds) ? "On" : "Off"),
+              "Finisher sound · " + (S.finisherSounds ? "On" : "Off"),
               () -> {
-                if (tab == StudioTab.KILLS) S.finisherSounds = !S.finisherSounds;
-                else S.maceSounds = !S.maceSounds;
+                S.finisherSounds = !S.finisherSounds;
                 S.save();
                 rebuildWidgets();
               }));
-      if (tab == StudioTab.KILLS)
-        addRenderableWidget(
-            new StudioColorButton(
-                gridX,
-                toolbarY,
-                Math.min(120, right - gridX - 122),
-                "Effect color",
-                S.visual.finisherColor,
-                value -> {
-                  S.visual.finisherColor = value;
-                  S.save();
-                },
-                this::rebuildWidgets));
+      addRenderableWidget(
+          new StudioColorButton(
+              gridX,
+              toolbarY,
+              Math.min(120, right - gridX - 122),
+              "Effect color",
+              S.visual.finisherColor,
+              value -> {
+                S.visual.finisherColor = value;
+                S.save();
+              },
+              this::rebuildWidgets));
       return;
     }
     int y = toolbarY;
@@ -235,7 +224,7 @@ public final class TextureStudioScreen extends StudioScreen {
     var needle = query.toLowerCase(Locale.ROOT);
 
     entries =
-        (tab == StudioTab.KILLS || tab == StudioTab.MACE)
+        tab == StudioTab.KILLS
             ? List.of()
             : packs.getVariants(item).stream()
                 .filter(v -> v.getPackName().toLowerCase(Locale.ROOT).contains(needle))
@@ -255,14 +244,6 @@ public final class TextureStudioScreen extends StudioScreen {
   }
 
   private void openTab(StudioTab section) {
-    if (section == StudioTab.SETS) {
-      minecraft.setScreenAndShow(new EquipmentSetsScreen(this));
-      return;
-    }
-    if (section == StudioTab.VISUALS) {
-      minecraft.setScreenAndShow(new VisualsScreen(this));
-      return;
-    }
     if (section == tab) return;
     if (item != null) lastGroup.put(tab, item);
     tab = section;
@@ -292,17 +273,15 @@ public final class TextureStudioScreen extends StudioScreen {
     int bg = new int[] {0x101a20, 0x211a25, 0x131e2a}[Math.floorMod(S.theme, 3)];
     rounded(g, left - 1, top + 2, right + 1, bottom + 3, 10, 0x32101820);
     rounded(g, left, top, right, bottom, 10, ((int) (196 * S.opacity) << 24) | bg);
-    if (S.background != 0)
-      StudioBackdrop.draw(g, left + nav + 2, toolbarY - 3, right - 2, bottom - 26, S.background);
     g.fill(left + 10, toolbarY - 4, right - 10, toolbarY - 3, 0x405e7478);
     if (nav > 0) g.fill(left + nav, toolbarY + 3, left + nav + 1, bottom - 28, 0x38596b68);
     rounded(g, left + 11, top + 10, left + 14, top + 26, 1, ACCENT);
     g.text(font, "Resource Builder", left + 20, top + 8, TEXT, false);
     g.text(font, "Made by Zentrix", left + 20, top + 20, MUTED, false);
-    if (tab == StudioTab.KILLS || tab == StudioTab.MACE) {
+    if (tab == StudioTab.KILLS) {
       g.text(
           font,
-          tab == StudioTab.KILLS ? "On kill" : "On mace hit",
+          "On kill",
           gridX + 2,
           toolbarY + 6,
           TEXT,
@@ -417,7 +396,7 @@ public final class TextureStudioScreen extends StudioScreen {
   public boolean mouseClicked(MouseButtonEvent e, boolean twice) {
 
     if (super.mouseClicked(e, twice)) return true;
-    if (tab == StudioTab.KILLS || tab == StudioTab.MACE) return false;
+    if (tab == StudioTab.KILLS) return false;
 
     double x = e.x(), y = e.y();
 

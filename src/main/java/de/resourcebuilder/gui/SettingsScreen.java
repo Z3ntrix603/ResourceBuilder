@@ -21,7 +21,7 @@ final class SettingsScreen extends StudioScreen {
     private final Screen back;
     private final PreviewCache preview = new PreviewCache();
     private int page, offset, firstItem, navRows, l, r, nav, x, y, w;
-    private String needle = "", feedback = "";
+    private String needle = "";
 
     SettingsScreen(Screen back) {
         super(Component.literal("Settings"));
@@ -173,18 +173,7 @@ final class SettingsScreen extends StudioScreen {
                 action(
                         "Window theme · " + new String[] {"Graphite", "Plum", "Slate"}[S.theme],
                         () -> S.theme = (S.theme + 1) % 3);
-                action(
-                        "Background · "
-                                + new String[] {"Game", "Sunset", "Night", "Aurora", "Custom"}
-                                        [S.background],
-                        () ->
-                                S.background =
-                                        (S.background + 1)
-                                                % (java.nio.file.Files.exists(StudioBackdrop.CUSTOM)
-                                                        ? 5
-                                                        : 4));
                 slider("Opacity", S.opacity, .45, 1, v -> S.opacity = v);
-                slider("Darken background", S.darken, 0, 1, v -> S.darken = v);
                 slider("Menu size", S.windowSize, .76, 1, v -> S.windowSize = v);
             }
             case 15 -> {
@@ -266,8 +255,6 @@ final class SettingsScreen extends StudioScreen {
             }
             case 14 -> {
                 S.theme = 0;
-                S.background = 0;
-                S.darken = .55;
                 S.opacity = .96;
                 S.windowSize = 1;
             }
@@ -414,14 +401,6 @@ final class SettingsScreen extends StudioScreen {
         g.text(font, "Settings", l + 70, 16, TextureStudioScreen.TEXT, false);
         g.text(font, PAGES[page], x, 40, TextureStudioScreen.ACCENT, false);
         super.extractRenderState(g, mx, my, dt);
-        if (page == 14)
-            g.text(
-                    font,
-                    feedback.isEmpty() ? "Drop a background image here" : feedback,
-                    x,
-                    y + 2,
-                    TextureStudioScreen.MUTED,
-                    false);
         if (page == 0 && y + 30 < height) {
             var group = de.resourcebuilder.category.PvPItem.DIAMOND_ARMOR;
             var style =
@@ -430,20 +409,6 @@ final class SettingsScreen extends StudioScreen {
             int tint =
                     net.minecraft.util.ARGB.srgbLerp((float) S.hitStrength, -1, 0xff000000 | rgb);
             preview.portrait(g, group, style, x + (w - size) / 2, y, size, tint);
-        }
-    }
-
-    @Override
-    public void onFilesDrop(List<java.nio.file.Path> paths) {
-        if (page != 14 || paths.isEmpty()) return;
-        try {
-            StudioBackdrop.importImage(paths.getFirst());
-            S.background = 4;
-            S.save();
-            feedback = "";
-            rebuildWidgets();
-        } catch (java.io.IOException error) {
-            feedback = error.getMessage();
         }
     }
 

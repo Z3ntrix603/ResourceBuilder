@@ -16,11 +16,8 @@ public class StudioSmoke implements ClientModInitializer {
   TextureStudioScreen screen;
 
   public void onInitializeClient() {
+    de.resourcebuilder.gui.StudioNavigationSmoke.run();
     ProfileSmoke.run();
-    EquipmentSetSmoke.run();
-    ImageImportSmoke.run();
-    VisualsScreenSmoke.run();
-    VisualRuntimeSmoke.run();
     ClientTickEvents.END_CLIENT_TICK.register(
         mc -> {
           if (++ticks < 100 || ticks % 24 != 0 || mc.gui.overlay() != null) return;
@@ -193,7 +190,6 @@ public class StudioSmoke implements ClientModInitializer {
                       "Font",
                       "Crosshair",
                       "Effects",
-                      "Mace FX",
                       "Sounds",
                       "Kill Effects"
                     }) {
@@ -219,66 +215,11 @@ public class StudioSmoke implements ClientModInitializer {
                 mc.setScreenAndShow(screen);
               }
               case 15 -> {
-                pressTab("Mace FX");
-                pressTab("Fracture");
-                if (!"Fracture".equals(de.resourcebuilder.StudioSettings.S.maceEffect))
-                  throw new AssertionError("Mace effect selection failed");
-              }
-              case 16 -> {
-                cap(mc, "mace-effects");
-              }
-              case 17 -> {
-                pressTab("Impact");
-                pressTab("Off");
-                pressTab("Visuals");
-              }
-              case 18 -> {
-                if (!(mc.gui.screen() instanceof de.resourcebuilder.gui.VisualsScreen))
-                  throw new AssertionError("Visuals navigation failed");
-                de.resourcebuilder.StudioSettings.S.visual.colorEnabled = true;
-                de.resourcebuilder.StudioSettings.S.visual.saturation = 1.2;
-                cap(mc, "visuals");
-              }
-              case 19 -> {
-                if (!de.resourcebuilder.render.VisualRuntime.COLOR_GRADE.equals(
-                    mc.gameRenderer.currentPostEffect()))
-                  throw new AssertionError("Global color post effect was not activated");
-                cap(mc, "color-filter");
-                de.resourcebuilder.StudioSettings.S.visual.colorEnabled = false;
-              }
-              case 20 -> {
-                mc.gui.screen().onClose();
-                pressTab("3D Sets");
-              }
-              case 21 -> {
-                if (!(mc.gui.screen() instanceof de.resourcebuilder.gui.EquipmentSetsScreen))
-                  throw new AssertionError("3D Sets navigation failed");
-                cap(mc, "3d-sets");
-              }
-              case 22 -> {
-                mc.gui.screen().onClose();
                 screen.onClose();
-                de.resourcebuilder.equipment.EquipmentSetManager.select("crimson_revenant");
-                mc.player.connection.sendCommand("item replace entity @s armor.head with minecraft:netherite_helmet");
-                mc.player.connection.sendCommand("item replace entity @s armor.chest with minecraft:netherite_chestplate");
-                mc.player.connection.sendCommand("item replace entity @s armor.legs with minecraft:netherite_leggings");
-                mc.player.connection.sendCommand("item replace entity @s armor.feet with minecraft:netherite_boots");
-                mc.player.connection.sendCommand("item replace entity @s weapon.mainhand with minecraft:netherite_spear");
-                mc.player.connection.sendCommand("tp @s 0 150 0");
-                mc.player.connection.sendCommand("effect give @s minecraft:slow_falling 10 0 true");
-                mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
-              }
-              case 23 -> {
-                cap(mc, "3d-equipment-world");
-              }
-              case 24 -> {
-                de.resourcebuilder.equipment.EquipmentSetManager.select("off");
-                mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
-                MaceEffectSmoke.run(mc);
                 Files.writeString(
                     Path.of("PASSED"),
                     "Verified English studio navigation, HUD galleries,"
-                        + " visual controls, isolated blur, kill and mace effects, armor and"
+                        + " isolated blur, kill effects, armor and"
                         + " crystal textures, settings, sound and export.");
                 mc.stop();
               }

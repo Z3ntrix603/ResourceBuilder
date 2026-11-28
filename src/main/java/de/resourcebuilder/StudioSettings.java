@@ -14,10 +14,7 @@ public final class StudioSettings {
   public boolean selfHit = true, fadeHit = true;
   public Set<String> hiddenParticles = new HashSet<>();
   public String killEffect = "Off";
-  public String equipmentSet = "off";
-  public String maceEffect = "Shockwave";
   public boolean finisherSounds = true;
-  public boolean maceSounds = true;
   public boolean favoritesOnly,
       fullbright,
       clearWeather,
@@ -26,9 +23,9 @@ public final class StudioSettings {
       scrollZoom = true,
       cinematic;
   public boolean animations = true, pauseMenu, clickSounds = true, targetIndicator;
-  public double darken = .55, swingSpeed = 1, fireOpacity = .9;
+  public double swingSpeed = 1, fireOpacity = .9;
   public double customHue = .55;
-  public int hitMode, crosshairColor, theme, background, skyTime, swing, hitColor, particleMode;
+  public int hitMode, crosshairColor, theme, skyTime, swing, hitColor, particleMode;
   public double glow,
       hitStrength = .5,
       handSize = 1,
