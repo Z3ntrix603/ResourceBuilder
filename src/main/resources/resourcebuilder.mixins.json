@@ -21,12 +21,7 @@
     "ArmorTintMixin",
     "CrystalPartMixin",
     "ParticleMixin",
-    "ParticleVisualAccess",
-    "GameRendererPostAccess",
-    "PostPassColorMixin",
     "InventoryHighlightMixin",
-    "AvatarRendererMixin",
-    "LivingRendererAccess",
     "IntegratedKillCreditMixin",
     "RemoteKillEffectMixin"
   ],

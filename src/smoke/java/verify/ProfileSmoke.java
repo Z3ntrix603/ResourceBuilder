@@ -14,30 +14,28 @@ final class ProfileSmoke {
 
   private static void defaultsAreSafe() {
     VisualProfile defaults = new VisualProfile().normalized();
-    if (defaults.saturation != 1 || defaults.particleAmount != 1 || defaults.fireOpacity != .9)
+    if (defaults.inventoryHighlightOpacity != .35 || defaults.finisherColor != 0x78e6ef)
       throw new AssertionError("Unsafe v3 defaults");
   }
 
   private static void valuesRoundTrip() {
     StudioSettings source = new StudioSettings();
-    source.visual.saturation = 1.37;
-    source.visual.critColor = 0x12abef;
-    source.visual.particleAmount = 2.25;
+    source.visual.finisherColor = 0x12abef;
+    source.visual.inventoryHighlightOpacity = .72;
     StudioSettings target = new StudioSettings();
     if (!ShareCode.apply(ShareCode.encode(source), target))
       throw new AssertionError("Valid share code rejected");
-    if (target.visual.saturation != 1.37
-        || target.visual.critColor != 0x12abef
-        || target.visual.particleAmount != 2.25)
+    if (target.visual.finisherColor != 0x12abef
+        || target.visual.inventoryHighlightOpacity != .72)
       throw new AssertionError("Share code changed values");
   }
 
   private static void invalidInputIsAtomic() {
     StudioSettings target = new StudioSettings();
-    target.visual.saturation = .75;
+    target.visual.inventoryHighlightOpacity = .75;
     if (ShareCode.apply("RB3:not-base64", target))
       throw new AssertionError("Malformed share code accepted");
-    if (target.visual.saturation != .75)
+    if (target.visual.inventoryHighlightOpacity != .75)
       throw new AssertionError("Malformed share code mutated settings");
   }
 

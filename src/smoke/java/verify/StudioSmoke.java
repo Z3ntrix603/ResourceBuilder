@@ -18,11 +18,8 @@ public class StudioSmoke implements ClientModInitializer {
     TextureStudioScreen screen;
 
     public void onInitializeClient() {
+        de.resourcebuilder.gui.StudioNavigationSmoke.run();
         ProfileSmoke.run();
-        EquipmentSetSmoke.run();
-        ImageImportSmoke.run();
-        VisualRuntimeSmoke.run();
-        VisualsScreenSmoke.run();
         ClientTickEvents.END_CLIENT_TICK.register(
                 mc -> {
                     if (++ticks < 100 || ticks % 24 != 0 || mc.getOverlay() != null) return;
@@ -218,7 +215,6 @@ public class StudioSmoke implements ClientModInitializer {
                                             "Font",
                                             "Crosshair",
                                             "Effects",
-                                            "Mace FX",
                                             "Sounds",
                                             "Kill Effects"
                                         }) {
@@ -244,25 +240,11 @@ public class StudioSmoke implements ClientModInitializer {
                                 mc.setScreen(screen);
                             }
                             case 15 -> {
-                                pressTab("Mace FX");
-                                pressTab("Fracture");
-                                if (!"Fracture"
-                                        .equals(de.resourcebuilder.StudioSettings.S.maceEffect))
-                                    throw new AssertionError("Mace effect selection failed");
-                                mc.getToastManager().clear();
-                            }
-                            case 16 -> {
-                                cap(mc, "mace-effects");
-                            }
-                            case 17 -> {
-                                pressTab("Impact");
-                                pressTab("Off");
                                 screen.onClose();
-                                MaceEffectSmoke.run(mc);
                                 Files.writeString(
                                         Path.of("PASSED"),
                                         "Verified English studio navigation, HUD galleries,"
-                                                + " isolated blur, kill and mace effects, armor and"
+                                                + " isolated blur, kill effects, armor and"
                                                 + " crystal textures, settings, sound and export.");
                                 mc.stop();
                             }
