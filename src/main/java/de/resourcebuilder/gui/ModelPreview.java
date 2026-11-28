@@ -43,14 +43,14 @@ public final class ModelPreview {
 
     static boolean rotates(PvPItem item) {
         return item.name().endsWith("_ARMOR")
+                || item.isNaturalBlock()
                 || switch (item) {
                     case CRYSTALS,
                             OBSIDIAN,
                             CRYING_OBSIDIAN,
                             GLOWSTONE,
                             RESPAWN_ANCHOR,
-                            TNT,
-                            BLOCKS ->
+                            TNT ->
                             true;
                     default -> false;
                 };
@@ -82,13 +82,13 @@ public final class ModelPreview {
                                 .rotateZ(.65 + i * .48);
                 box(atlas, 64, 32, i == 2 ? 32 : 0, 0, 0, 0, 0, 8, 8, 8, -i * .52);
             }
-        } else if (Set.of(
+        } else if (item.isNaturalBlock()
+                || Set.of(
                         PvPItem.OBSIDIAN,
                         PvPItem.CRYING_OBSIDIAN,
                         PvPItem.GLOWSTONE,
                         PvPItem.TNT,
-                        PvPItem.RESPAWN_ANCHOR,
-                        PvPItem.BLOCKS)
+                        PvPItem.RESPAWN_ANCHOR)
                 .contains(item)) {
             scale = 4.45;
             originY = SIZE * .5;
@@ -96,10 +96,15 @@ public final class ModelPreview {
             String side =
                     switch (item) {
                         case RESPAWN_ANCHOR -> "block/respawn_anchor_side0";
-                        case BLOCKS -> "block/grass_block_side";
+                        case GRASS -> "block/grass_block_side";
                         default -> item.getPrimaryTexturePath();
                     };
-            String top = item == PvPItem.TNT ? "block/tnt_top" : item.getPrimaryTexturePath();
+            String top =
+                    item == PvPItem.TNT
+                            ? "block/tnt_top"
+                            : item == PvPItem.OAK_LOG
+                                    ? "block/oak_log_top"
+                                    : item.getPrimaryTexturePath();
             BufferedImage a = load(side), b = load(top);
             if (a != null && b != null) {
                 Vector3d[] p = vertices(0, 0, 0, 8, 8, 8);

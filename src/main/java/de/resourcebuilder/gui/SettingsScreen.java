@@ -89,6 +89,10 @@ final class SettingsScreen extends StudioScreen {
                 slider("X", S.handX, -1, 1, v -> S.handX = v);
                 slider("Y", S.handY, -1, 1, v -> S.handY = v);
                 slider("Z", S.handZ, -1, 1, v -> S.handZ = v);
+                toggle(
+                        "Totem faces you",
+                        S.totemFacesPlayer,
+                        () -> S.totemFacesPlayer = !S.totemFacesPlayer);
             }
             case 6 -> {
                 var opt = minecraft.options;
@@ -218,6 +222,7 @@ final class SettingsScreen extends StudioScreen {
                 S.handX = 0;
                 S.handY = 0;
                 S.handZ = 0;
+                S.totemFacesPlayer = false;
             }
             case 6 -> {
                 minecraft.options.glintStrength().set(1d);

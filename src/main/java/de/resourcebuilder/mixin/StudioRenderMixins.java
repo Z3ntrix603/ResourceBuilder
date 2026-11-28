@@ -297,6 +297,12 @@ abstract class HandMixin {
                             * S.handItems.getOrDefault(
                                     BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(), 1d);
             pose.translate(direction * S.handX, S.handY, S.handZ);
+            if (S.totemFacesPlayer && stack.is(Items.TOTEM_OF_UNDYING)) {
+                pose.mulPose(
+                        com.mojang.math.Axis.YP.rotationDegrees((float) (direction * 90)));
+                pose.mulPose(
+                        com.mojang.math.Axis.ZP.rotationDegrees((float) (-direction * 25)));
+            }
             pose.scale((float) size, (float) size, (float) size);
         }
     }

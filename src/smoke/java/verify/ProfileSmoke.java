@@ -10,6 +10,7 @@ final class ProfileSmoke {
     valuesRoundTrip();
     invalidInputIsAtomic();
     oversizedInputIsRejected();
+    totemPoseDefaultsToVanilla();
   }
 
   private static void defaultsAreSafe() {
@@ -43,5 +44,15 @@ final class ProfileSmoke {
     StudioSettings target = new StudioSettings();
     if (ShareCode.apply("RB3:" + "A".repeat(70_000), target))
       throw new AssertionError("Oversized share code accepted");
+  }
+
+  private static void totemPoseDefaultsToVanilla() {
+    try {
+      var field = StudioSettings.class.getField("totemFacesPlayer");
+      if (field.getBoolean(new StudioSettings()))
+        throw new AssertionError("Totem facing must default to Vanilla");
+    } catch (ReflectiveOperationException error) {
+      throw new AssertionError("Totem facing setting is missing", error);
+    }
   }
 }

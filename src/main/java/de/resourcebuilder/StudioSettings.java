@@ -22,7 +22,7 @@ public final class StudioSettings {
       smoothZoom = true,
       scrollZoom = true,
       cinematic;
-  public boolean animations = true, pauseMenu, clickSounds = true, targetIndicator;
+  public boolean animations = true, pauseMenu, clickSounds = true, targetIndicator, totemFacesPlayer;
   public double swingSpeed = 1, fireOpacity = .9;
   public double customHue = .55;
   public int hitMode, crosshairColor, theme, skyTime, swing, hitColor, particleMode;

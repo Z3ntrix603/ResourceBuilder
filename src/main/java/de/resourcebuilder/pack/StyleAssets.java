@@ -102,7 +102,10 @@ public final class StyleAssets {
             case TOTEM -> 77;
             case ENDER_PEARL -> 95;
             case GOLDEN_APPLE -> 61;
-            case BLOCKS -> 48;
+            case STONE, GRASS, DIRT, COBBLESTONE, DEEPSLATE, SAND, GRAVEL,
+                    OAK_LOG, OAK_LEAVES, COAL_ORE, IRON_ORE, COPPER_ORE, GOLD_ORE,
+                    REDSTONE_ORE, LAPIS_ORE, DIAMOND_ORE, EMERALD_ORE, NETHERRACK,
+                    QUARTZ_ORE, END_STONE -> 48;
             case DIAMOND_SWORD, NETHERITE_SWORD -> 90;
             case HUD -> 35;
             case OBSIDIAN -> 65;

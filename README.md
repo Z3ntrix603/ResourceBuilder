@@ -8,12 +8,14 @@ Place the mod JAR and Fabric API in your instance's `mods` folder. Replace any o
 
 - Choose **Items** or **Armor** to see placed crystals and equipped armor. Use **Settings → Controls** to toggle rotating previews.
 - **Hotbar**, **Sky**, **Font**, and **Crosshair** each have a gallery. **Vitals** lets you pick different styles for hearts, hunger, and the experience bar.
+- **Natural Blocks** gives Stone, Grass, Dirt, Cobblestone, Deepslate, Sand, Gravel, Logs, Leaves, every important ore, Netherrack, Quartz Ore, and End Stone their own independent style gallery.
 - **Effects** contains texture styles for particles and fire. **Kill Effects** provides a vanilla lightning bolt, expanding ring, ascending souls, or a spark burst at the defeated entity. Finishers support a custom color and local sound.
 - Singleplayer uses Minecraft's kill credit. On multiplayer servers, the client looks for damage attributed to you immediately before the death event. A server that omits one of these updates can cause the effect to be skipped.
 - Left-click a texture to apply it. Right-click to add or remove a favorite. Scroll over the categories or gallery to browse.
 - The studio also reads textures and sounds from ZIPs and folders in `resourcepacks`. Restart the game after adding a pack.
 - Open **Profiles** to save/load combinations, export a ZIP, or copy/import an `RB3` share code for supported studio settings.
 - Adjust the studio's theme, size, and opacity in **Settings → Window**. Minecraft's normal blurred game view stays behind the studio.
+- Use **Settings → Item position → Totem faces you** to turn the Totem front toward the player in first person.
 
 ## Building and testing
 

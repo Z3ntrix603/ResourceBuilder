@@ -5,6 +5,7 @@ import de.resourcebuilder.category.PvPItem;
 enum StudioTab {
   ITEMS("Items", PvPItem.CRYSTALS),
   ARMOR("Armor", PvPItem.DIAMOND_ARMOR),
+  NATURAL("Natural Blocks", PvPItem.STONE),
   HOTBAR("Hotbar", PvPItem.HUD),
   VITALS("Vitals", PvPItem.HEARTS),
   SKY("Sky", PvPItem.SKY),
@@ -23,11 +24,12 @@ enum StudioTab {
   }
 
   boolean hasSidebar() {
-    return this == ITEMS || this == ARMOR || this == HOTBAR || this == VITALS || this == EFFECTS || this == SOUNDS;
+    return this == ITEMS || this == ARMOR || this == NATURAL || this == HOTBAR || this == VITALS || this == EFFECTS || this == SOUNDS;
   }
 
   static StudioTab of(PvPItem item) {
     if (item.isSound()) return SOUNDS;
+    if (item.isNaturalBlock()) return NATURAL;
     return switch (item) {
       case DIAMOND_ARMOR, NETHERITE_ARMOR, ELYTRA, SHIELD -> ARMOR;
       case SKY -> SKY;

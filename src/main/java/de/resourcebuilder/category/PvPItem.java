@@ -38,7 +38,26 @@ public enum PvPItem {
     CRIT_PARTICLES("Crit Particles", "particle/critical_hit"),
     CRYSTAL_EXPLOSION("Crystal Explosion", "particle/explosion_0"),
     TOTEM_POPS("Totem Pop", "particle/glitter_0"),
-    BLOCKS("Natural Blocks", "block/grass_block_top"),
+    STONE("Stone", "block/stone"),
+    GRASS("Grass Block", "block/grass_block_top"),
+    DIRT("Dirt", "block/dirt"),
+    COBBLESTONE("Cobblestone", "block/cobblestone"),
+    DEEPSLATE("Deepslate", "block/deepslate"),
+    SAND("Sand", "block/sand"),
+    GRAVEL("Gravel", "block/gravel"),
+    OAK_LOG("Oak Log", "block/oak_log"),
+    OAK_LEAVES("Oak Leaves", "block/oak_leaves"),
+    COAL_ORE("Coal Ore", "block/coal_ore"),
+    IRON_ORE("Iron Ore", "block/iron_ore"),
+    COPPER_ORE("Copper Ore", "block/copper_ore"),
+    GOLD_ORE("Gold Ore", "block/gold_ore"),
+    REDSTONE_ORE("Redstone Ore", "block/redstone_ore"),
+    LAPIS_ORE("Lapis Ore", "block/lapis_ore"),
+    DIAMOND_ORE("Diamond Ore", "block/diamond_ore"),
+    EMERALD_ORE("Emerald Ore", "block/emerald_ore"),
+    NETHERRACK("Netherrack", "block/netherrack"),
+    QUARTZ_ORE("Nether Quartz Ore", "block/nether_quartz_ore"),
+    END_STONE("End Stone", "block/end_stone"),
     XP("XP Bottle", "item/experience_bottle"),
     SHOVEL("Diamond Shovel", "item/diamond_shovel"),
     SPEAR("Spear", "item/netherite_spear"),
@@ -65,7 +84,14 @@ public enum PvPItem {
     SOUND_TOTEM("Totem Pop Sound", "sounds/item/totem", true);
 
     public static final Set<String> RETIRED =
-            Set.of("BOOK", "CHEST", "FRAME", "IRON_ARMOR", "GOLD_ARMOR");
+            Set.of("BOOK", "CHEST", "FRAME", "IRON_ARMOR", "GOLD_ARMOR", "BLOCKS");
+
+    public static final Set<PvPItem> NATURAL_BLOCKS =
+            Set.of(
+                    STONE, GRASS, DIRT, COBBLESTONE, DEEPSLATE, SAND, GRAVEL,
+                    OAK_LOG, OAK_LEAVES, COAL_ORE, IRON_ORE, COPPER_ORE, GOLD_ORE,
+                    REDSTONE_ORE, LAPIS_ORE, DIAMOND_ORE, EMERALD_ORE, NETHERRACK,
+                    QUARTZ_ORE, END_STONE);
 
     private final String displayName;
     private final String primaryTexturePath;
@@ -91,6 +117,10 @@ public enum PvPItem {
 
     public boolean isSound() {
         return sound;
+    }
+
+    public boolean isNaturalBlock() {
+        return NATURAL_BLOCKS.contains(this);
     }
 
     public ItemStack getItemStack() {
@@ -127,7 +157,26 @@ public enum PvPItem {
             case CRIT_PARTICLES -> Items.NETHERITE_SWORD.getDefaultInstance();
             case CRYSTAL_EXPLOSION -> Items.TNT.getDefaultInstance();
             case TOTEM_POPS -> Items.TOTEM_OF_UNDYING.getDefaultInstance();
-            case BLOCKS -> Items.GRASS_BLOCK.getDefaultInstance();
+            case STONE -> Items.STONE.getDefaultInstance();
+            case GRASS -> Items.GRASS_BLOCK.getDefaultInstance();
+            case DIRT -> Items.DIRT.getDefaultInstance();
+            case COBBLESTONE -> Items.COBBLESTONE.getDefaultInstance();
+            case DEEPSLATE -> Items.DEEPSLATE.getDefaultInstance();
+            case SAND -> Items.SAND.getDefaultInstance();
+            case GRAVEL -> Items.GRAVEL.getDefaultInstance();
+            case OAK_LOG -> Items.OAK_LOG.getDefaultInstance();
+            case OAK_LEAVES -> Items.OAK_LEAVES.getDefaultInstance();
+            case COAL_ORE -> Items.COAL_ORE.getDefaultInstance();
+            case IRON_ORE -> Items.IRON_ORE.getDefaultInstance();
+            case COPPER_ORE -> Items.COPPER_ORE.getDefaultInstance();
+            case GOLD_ORE -> Items.GOLD_ORE.getDefaultInstance();
+            case REDSTONE_ORE -> Items.REDSTONE_ORE.getDefaultInstance();
+            case LAPIS_ORE -> Items.LAPIS_ORE.getDefaultInstance();
+            case DIAMOND_ORE -> Items.DIAMOND_ORE.getDefaultInstance();
+            case EMERALD_ORE -> Items.EMERALD_ORE.getDefaultInstance();
+            case NETHERRACK -> Items.NETHERRACK.getDefaultInstance();
+            case QUARTZ_ORE -> Items.NETHER_QUARTZ_ORE.getDefaultInstance();
+            case END_STONE -> Items.END_STONE.getDefaultInstance();
             case XP -> Items.EXPERIENCE_BOTTLE.getDefaultInstance();
             case SHOVEL -> Items.DIAMOND_SHOVEL.getDefaultInstance();
             case SPEAR -> Items.NETHERITE_SPEAR.getDefaultInstance();

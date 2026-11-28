@@ -15,5 +15,11 @@ public final class StudioNavigationSmoke {
         throw new AssertionError("Removed studio tab is still visible: " + removed);
       }
     }
+    if (!tabs.contains("NATURAL")) throw new AssertionError("Natural Blocks tab is missing");
+    for (String group : Set.of("STONE", "GRASS", "DIRT", "DEEPSLATE", "DIAMOND_ORE", "OAK_LOG")) {
+      var item = de.resourcebuilder.category.PvPItem.valueOf(group);
+      if (StudioTab.of(item) != StudioTab.valueOf("NATURAL"))
+        throw new AssertionError("Natural block is routed to the wrong tab: " + group);
+    }
   }
 }
