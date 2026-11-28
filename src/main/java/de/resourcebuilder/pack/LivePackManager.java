@@ -23,7 +23,8 @@ public final class LivePackManager {
             Pattern.compile(
                     Pattern.quote(StyleAssets.ROOT)
                             + "(?:item/(?:enchanted_book|item_frame|(?:iron|golden)_(?:helmet|chestplate|leggings|boots))"
-                            + "|block/item_frame|entity/chest/normal(?:_left|_right)?"
+                            + "|block/(?:item_frame|grass_block_(?:top|side|side_overlay)|dirt|stone|deepslate|cobblestone|gravel|sand|oak_log(?:_top)?|oak_leaves|coal_ore|iron_ore|diamond_ore|redstone_ore|netherrack|nether_quartz_ore|end_stone)"
+                            + "|entity/chest/normal(?:_left|_right)?"
                             + "|entity/equipment/(?:humanoid|humanoid_leggings)/(?:iron|gold))\\.png(?:\\.mcmeta)?");
     private static final LivePackManager INSTANCE = new LivePackManager();
     private final Map<PvPItem, List<TextureVariant>> library = new EnumMap<>(PvPItem.class);
@@ -34,6 +35,10 @@ public final class LivePackManager {
 
     public static LivePackManager getInstance() {
         return INSTANCE;
+    }
+
+    static boolean isRetiredTexture(String path) {
+        return RETIRED_TEXTURE.matcher(path).matches();
     }
 
     /**
@@ -73,7 +78,7 @@ public final class LivePackManager {
             try (var old = new ZipFile(dir.resolve(equipped).toFile());
                     var zip = new ZipOutputStream(Files.newOutputStream(temp))) {
                 for (var entry : Collections.list(old.entries())) {
-                    if (entry.isDirectory() || RETIRED_TEXTURE.matcher(entry.getName()).matches())
+                    if (entry.isDirectory() || isRetiredTexture(entry.getName()))
                         continue;
                     zip.putNextEntry(new ZipEntry(entry.getName()));
                     try (var in = old.getInputStream(entry)) {
