@@ -5,7 +5,6 @@ import static de.resourcebuilder.StudioSettings.S;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 
@@ -13,10 +12,9 @@ import java.util.*;
 import java.util.function.*;
 
 final class SettingsScreen extends StudioScreen {
-    private static final String[] PAGES = {
-        "Hit color", "Crystal glow", "Swing animation", "Held items", "Ground items",
-        "Item position", "Enchant glint", "Zoom", "Crosshair", "Fullbright",
-        "Weather & time", "Particles", "Low fire", "Controls", "Window", "Inventory highlight"
+    static final String[] PAGES = {
+        "Hit color", "Swing animation", "Held items", "Item position", "Crosshair",
+        "Fullbright", "Weather & time", "Particles", "Low fire", "Inventory highlight"
     };
     private final Screen back;
     private final PreviewCache preview = new PreviewCache();
@@ -73,8 +71,7 @@ final class SettingsScreen extends StudioScreen {
                 toggle("Include self", S.selfHit, () -> S.selfHit = !S.selfHit);
                 slider("Strength", S.hitStrength, 0, 1, v -> S.hitStrength = v);
             }
-            case 1 -> slider("Glow strength", S.glow, 0, 1, v -> S.glow = v);
-            case 2 -> {
+            case 1 -> {
                 action(
                         "Swing · "
                                 + new String[] {
@@ -84,8 +81,8 @@ final class SettingsScreen extends StudioScreen {
                         () -> S.swing = (S.swing + 1) % 6);
                 slider("Speed", S.swingSpeed, .25, 2, v -> S.swingSpeed = v);
             }
-            case 3, 4 -> sizes(page == 3);
-            case 5 -> {
+            case 2 -> sizes(true);
+            case 3 -> {
                 slider("X", S.handX, -1, 1, v -> S.handX = v);
                 slider("Y", S.handY, -1, 1, v -> S.handY = v);
                 slider("Z", S.handZ, -1, 1, v -> S.handZ = v);
@@ -94,26 +91,7 @@ final class SettingsScreen extends StudioScreen {
                         S.totemFacesPlayer,
                         () -> S.totemFacesPlayer = !S.totemFacesPlayer);
             }
-            case 6 -> {
-                var opt = minecraft.options;
-                slider(
-                        "Strength",
-                        opt.glintStrength().get(),
-                        0,
-                        1,
-                        v -> opt.glintStrength().set(v));
-                slider("Speed", opt.glintSpeed().get(), 0, 1, v -> opt.glintSpeed().set(v));
-            }
-            case 7 -> {
-                action(
-                        "Mode · " + (S.zoomToggle ? "Toggle" : "Hold"),
-                        () -> S.zoomToggle = !S.zoomToggle);
-                slider("Zoom ×", S.zoom, 1, 12, v -> S.zoom = v);
-                toggle("Smooth zoom", S.smoothZoom, () -> S.smoothZoom = !S.smoothZoom);
-                toggle("Scroll to zoom", S.scrollZoom, () -> S.scrollZoom = !S.scrollZoom);
-                toggle("Cinematic camera", S.cinematic, () -> S.cinematic = !S.cinematic);
-            }
-            case 8 -> {
+            case 4 -> {
                 slider("Size", S.crosshairSize, .25, 2.5, v -> S.crosshairSize = v);
                 action(
                         "Color · "
@@ -128,14 +106,14 @@ final class SettingsScreen extends StudioScreen {
                         S.targetIndicator,
                         () -> S.targetIndicator = !S.targetIndicator);
             }
-            case 9 -> toggle("Fullbright", S.fullbright, () -> S.fullbright = !S.fullbright);
-            case 10 -> {
+            case 5 -> toggle("Fullbright", S.fullbright, () -> S.fullbright = !S.fullbright);
+            case 6 -> {
                 toggle("Clear weather", S.clearWeather, () -> S.clearWeather = !S.clearWeather);
                 action(
                         "Time · " + new String[] {"Normal", "Day", "Night"}[S.skyTime],
                         () -> S.skyTime = (S.skyTime + 1) % 3);
             }
-            case 11 -> {
+            case 7 -> {
                 action(
                         "Particles · " + minecraft.options.particles().get(),
                         () -> {
@@ -159,38 +137,14 @@ final class SettingsScreen extends StudioScreen {
                             });
                 }
             }
-            case 12 -> {
+            case 8 -> {
                 slider("Fire height", S.fireHeight, 0, 1, v -> S.fireHeight = v);
                 slider("Opacity", S.fireOpacity, 0, 1, v -> S.fireOpacity = v);
             }
-            case 13 -> {
+            case 9 -> {
                 action(
-                        "Open key bindings",
-                        () ->
-                                minecraft.setScreenAndShow(
-                                        new KeyBindsScreen(this, minecraft.options)));
-                toggle("Rotate 3D previews", S.animations, () -> S.animations = !S.animations);
-                toggle("Click sounds", S.clickSounds, () -> S.clickSounds = !S.clickSounds);
-                toggle("Pause singleplayer", S.pauseMenu, () -> S.pauseMenu = !S.pauseMenu);
-            }
-            case 14 -> {
-                action(
-                        "Window theme · " + new String[] {"Graphite", "Plum", "Slate"}[S.theme],
-                        () -> S.theme = (S.theme + 1) % 3);
-                slider("Opacity", S.opacity, .45, 1, v -> S.opacity = v);
-                slider("Menu size", S.windowSize, .76, 1, v -> S.windowSize = v);
-            }
-            case 15 -> {
-                toggle("Highlight important items", S.visual.inventoryHighlight, () -> S.visual.inventoryHighlight = !S.visual.inventoryHighlight);
-                action(
-                        "Color · #" + String.format("%06X", S.visual.inventoryHighlightColor),
-                        () -> {
-                            int[] colors = de.resourcebuilder.gui.StudioColorButton.PALETTE;
-                            int index = 0;
-                            for (int i = 0; i < colors.length; i++)
-                                if (colors[i] == S.visual.inventoryHighlightColor) index = i;
-                            S.visual.inventoryHighlightColor = colors[(index + 1) % colors.length];
-                        });
+                        "Edit highlighted items · " + S.visual.inventoryHighlightColors.size(),
+                        () -> minecraft.setScreenAndShow(new InventoryHighlightScreen(this)));
                 slider("Opacity", S.visual.inventoryHighlightOpacity, 0, 1, v -> S.visual.inventoryHighlightOpacity = v);
             }
         }
@@ -205,67 +159,40 @@ final class SettingsScreen extends StudioScreen {
                 S.fadeHit = true;
                 S.selfHit = true;
             }
-            case 1 -> S.glow = 0;
-            case 2 -> {
+            case 1 -> {
                 S.swing = 0;
                 S.swingSpeed = 1;
             }
-            case 3 -> {
+            case 2 -> {
                 S.handSize = 1;
                 S.handItems.clear();
             }
-            case 4 -> {
-                S.groundSize = 1;
-                S.groundItems.clear();
-            }
-            case 5 -> {
+            case 3 -> {
                 S.handX = 0;
                 S.handY = 0;
                 S.handZ = 0;
                 S.totemFacesPlayer = false;
             }
-            case 6 -> {
-                minecraft.options.glintStrength().set(1d);
-                minecraft.options.glintSpeed().set(.5);
-            }
-            case 7 -> {
-                S.zoom = 4;
-                S.zoomToggle = false;
-                S.scrollZoom = true;
-                S.smoothZoom = true;
-                S.cinematic = false;
-            }
-            case 8 -> {
+            case 4 -> {
                 S.crosshairSize = 1;
                 S.crosshairColor = 0;
                 S.targetIndicator = false;
             }
-            case 9 -> S.fullbright = false;
-            case 10 -> {
+            case 5 -> S.fullbright = false;
+            case 6 -> {
                 S.clearWeather = false;
                 S.skyTime = 0;
             }
-            case 11 -> {
+            case 7 -> {
                 S.hiddenParticles.clear();
                 minecraft.options.particles().set(net.minecraft.server.level.ParticleStatus.ALL);
             }
-            case 12 -> {
+            case 8 -> {
                 S.fireHeight = 1;
                 S.fireOpacity = .9;
             }
-            case 13 -> {
-                S.clickSounds = true;
-                S.pauseMenu = false;
-                S.animations = true;
-            }
-            case 14 -> {
-                S.theme = 0;
-                S.opacity = .96;
-                S.windowSize = 1;
-            }
-            case 15 -> {
-                S.visual.inventoryHighlight = true;
-                S.visual.inventoryHighlightColor = 0x64e6b5;
+            case 9 -> {
+                S.visual.inventoryHighlightColors = de.resourcebuilder.profile.VisualProfile.defaultInventoryHighlights();
                 S.visual.inventoryHighlightOpacity = .35;
             }
         }
@@ -393,7 +320,7 @@ final class SettingsScreen extends StudioScreen {
     @Override
     public boolean mouseScrolled(double mx, double my, double h, double v) {
         if (mx < l + nav) offset -= (int) Math.signum(v);
-        else if (page == 3 || page == 4) firstItem -= (int) Math.signum(v);
+        else if (page == 2) firstItem -= (int) Math.signum(v);
         else return false;
         rebuildWidgets();
         return true;

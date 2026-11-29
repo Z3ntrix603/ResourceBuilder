@@ -2,7 +2,6 @@ package verify;
 
 import de.resourcebuilder.category.PvPItem;
 import de.resourcebuilder.render.InventoryHighlight;
-import net.minecraft.world.item.Items;
 
 final class InventoryBlocksSmoke {
   static void run() {
@@ -43,8 +42,9 @@ final class InventoryBlocksSmoke {
           if (actual == null || !java.util.List.of(actual).containsAll(textures))
             throw new AssertionError("Natural block group is incomplete: " + group);
         });
-    if (!InventoryHighlight.isImportant(Items.TOTEM_OF_UNDYING.getDefaultInstance())
-        || InventoryHighlight.isImportant(Items.COBBLESTONE.getDefaultInstance()))
+    var profile = new de.resourcebuilder.profile.VisualProfile().normalized();
+    if (InventoryHighlight.colorForId("minecraft:totem_of_undying", profile) == null
+        || InventoryHighlight.colorForId("minecraft:cobblestone", profile) != null)
       throw new AssertionError("Inventory highlight item filter failed");
   }
 }

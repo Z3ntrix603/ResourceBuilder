@@ -236,8 +236,7 @@ public final class LivePackManager {
                                 "/entity/equipment/humanoid_leggings/$1")
                         .replace("/block/fire_layer_", "/block/fire_")
                         .replace("/entity/elytra.png", "/entity/equipment/wings/elytra.png");
-        PvPItem item =
-                index.get(path.endsWith(".mcmeta") ? path.substring(0, path.length() - 7) : path);
+        PvPItem item = index.get(assetIndexPath(path));
         if (item == null && path.endsWith(".ogg") && path.contains("/sounds/"))
             item = soundGroup(path);
         if (item == null) return;
@@ -246,6 +245,10 @@ public final class LivePackManager {
             if (data.length == size)
                 parts.computeIfAbsent(item, unused -> new LinkedHashMap<>()).put(path, data);
         }
+    }
+
+    static String assetIndexPath(String path) {
+        return path.endsWith(".png.mcmeta") ? path.substring(0, path.length() - 7) : path;
     }
 
     private PvPItem soundGroup(String file) {

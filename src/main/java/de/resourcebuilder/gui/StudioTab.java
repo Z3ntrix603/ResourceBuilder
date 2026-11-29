@@ -3,25 +3,29 @@ package de.resourcebuilder.gui;
 import de.resourcebuilder.category.PvPItem;
 
 enum StudioTab {
-  ITEMS("Items", PvPItem.CRYSTALS),
-  ARMOR("Armor", PvPItem.DIAMOND_ARMOR),
-  NATURAL("Natural Blocks", PvPItem.STONE),
-  HOTBAR("Hotbar", PvPItem.HUD),
-  VITALS("Vitals", PvPItem.HEARTS),
-  SKY("Sky", PvPItem.SKY),
-  FONT("Font", PvPItem.FONT),
-  CROSSHAIR("Crosshair", PvPItem.CROSSHAIR),
-  EFFECTS("Effects", PvPItem.CRIT_PARTICLES),
-  KILLS("Kill Effects", null),
-  SOUNDS("Sounds", PvPItem.SOUND_MACE);
+  ITEMS("Items", PvPItem.CRYSTALS, Icon.ITEM),
+  ARMOR("Armor", PvPItem.DIAMOND_ARMOR, Icon.ARMOR),
+  NATURAL("Natural Blocks", PvPItem.STONE, Icon.BLOCK),
+  HOTBAR("Hotbar", PvPItem.HUD, Icon.HOTBAR),
+  VITALS("Vitals", PvPItem.HEARTS, Icon.HEART),
+  SKY("Sky", PvPItem.SKY, Icon.SKY),
+  FONT("Font", PvPItem.FONT, Icon.FONT),
+  CROSSHAIR("Crosshair", PvPItem.CROSSHAIR, Icon.CROSSHAIR),
+  EFFECTS("Effects", PvPItem.CRIT_PARTICLES, Icon.SPARK),
+  KILLS("Kill Effects", null, Icon.LIGHTNING),
+  SOUNDS("Sounds", PvPItem.SOUND_MACE, Icon.SOUND);
 
   final String label;
   final PvPItem first;
+  final Icon icon;
 
-  StudioTab(String label, PvPItem first) {
+  StudioTab(String label, PvPItem first, Icon icon) {
     this.label = label;
     this.first = first;
+    this.icon = icon;
   }
+
+  enum Icon { ITEM, ARMOR, BLOCK, HOTBAR, HEART, SKY, FONT, CROSSHAIR, SPARK, LIGHTNING, SOUND }
 
   boolean hasSidebar() {
     return this == ITEMS || this == ARMOR || this == NATURAL || this == HOTBAR || this == VITALS || this == EFFECTS || this == SOUNDS;

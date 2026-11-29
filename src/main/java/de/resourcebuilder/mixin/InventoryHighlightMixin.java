@@ -20,9 +20,10 @@ abstract class InventoryHighlightMixin {
   private void rb$importantItemBackground(
       GuiGraphicsExtractor graphics, Slot slot, int mouseX, int mouseY, CallbackInfo ci) {
     var profile = StudioSettings.S.visual;
-    if (!profile.inventoryHighlight || !InventoryHighlight.isImportant(slot.getItem())) return;
+    Integer rgb = InventoryHighlight.colorFor(slot.getItem(), profile);
+    if (rgb == null) return;
     int alpha = (int) Math.round(profile.inventoryHighlightOpacity * 255);
-    int color = alpha << 24 | profile.inventoryHighlightColor;
+    int color = alpha << 24 | rgb;
     graphics.fill(leftPos + slot.x, topPos + slot.y, leftPos + slot.x + 16, topPos + slot.y + 16, color);
   }
 }

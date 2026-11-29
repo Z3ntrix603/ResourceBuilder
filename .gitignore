@@ -11,6 +11,7 @@ build/
 run/
 run-server/
 cache/
+logs/
 
 # IDE / Editors
 .idea/

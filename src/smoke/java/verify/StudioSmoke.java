@@ -18,6 +18,7 @@ public class StudioSmoke implements ClientModInitializer {
   public void onInitializeClient() {
     de.resourcebuilder.gui.StudioNavigationSmoke.run();
     de.resourcebuilder.pack.RetiredBlocksSmoke.run();
+    de.resourcebuilder.pack.AnimationMetadataSmoke.run();
     ProfileSmoke.run();
     ClientTickEvents.END_CLIENT_TICK.register(
         mc -> {

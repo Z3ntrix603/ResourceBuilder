@@ -93,7 +93,7 @@ public final class TextureStudioScreen extends StudioScreen {
       }
       addRenderableWidget(
           new StudioButton(
-              tabX, tabY, tabW, 17, section.label, section == tab, () -> openTab(section)));
+              tabX, tabY, tabW, 17, section.label, section == tab, section, () -> openTab(section)));
       tabX += tabW + 2;
     }
 
@@ -171,7 +171,7 @@ public final class TextureStudioScreen extends StudioScreen {
   }
 
   private int tabWidth(StudioTab section) {
-    return font.width(section.label) + (section == StudioTab.HOTBAR ? 27 : 13);
+    return font.width(section.label) + 27;
   }
 
   private boolean widePreview() {

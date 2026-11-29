@@ -17,17 +17,22 @@ final class ProfileSmoke {
     VisualProfile defaults = new VisualProfile().normalized();
     if (defaults.inventoryHighlightOpacity != .35 || defaults.finisherColor != 0x78e6ef)
       throw new AssertionError("Unsafe v3 defaults");
+    if (defaults.inventoryHighlightColors.get("minecraft:totem_of_undying") == null
+        || defaults.inventoryHighlightColors.get("minecraft:totem_of_undying") != 0xffca62)
+      throw new AssertionError("Totem must have an individual yellow highlight by default");
   }
 
   private static void valuesRoundTrip() {
     StudioSettings source = new StudioSettings();
     source.visual.finisherColor = 0x12abef;
     source.visual.inventoryHighlightOpacity = .72;
+    source.visual.inventoryHighlightColors.put("minecraft:ender_pearl", 0x123456);
     StudioSettings target = new StudioSettings();
     if (!ShareCode.apply(ShareCode.encode(source), target))
       throw new AssertionError("Valid share code rejected");
     if (target.visual.finisherColor != 0x12abef
-        || target.visual.inventoryHighlightOpacity != .72)
+        || target.visual.inventoryHighlightOpacity != .72
+        || target.visual.inventoryHighlightColors.get("minecraft:ender_pearl") != 0x123456)
       throw new AssertionError("Share code changed values");
   }
 

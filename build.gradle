@@ -54,6 +54,16 @@ sourceSets {
         runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
     }
 }
+tasks.register('staticSmoke', JavaExec) {
+    group = 'verification'
+    description = 'Runs Resource Builder contracts without launching Minecraft.'
+    dependsOn tasks.named('compileSmokeJava')
+    classpath = sourceSets.smoke.runtimeClasspath
+    mainClass = 'verify.StaticSmoke'
+}
+tasks.named('check') {
+    dependsOn tasks.named('staticSmoke')
+}
 loom {
     mods { resourcebuilder { sourceSet sourceSets.main }; studio_smoke { sourceSet sourceSets.smoke } }
     runs { smoke { client(); source sourceSets.smoke; runDir 'build/studio-runtime'; programArgs '--width','1400','--height','850' } }

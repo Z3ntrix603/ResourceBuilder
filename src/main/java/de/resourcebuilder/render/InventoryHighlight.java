@@ -1,15 +1,20 @@
 package de.resourcebuilder.render;
 
+import de.resourcebuilder.profile.VisualProfile;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 
 public final class InventoryHighlight {
   private InventoryHighlight() {}
 
-  public static boolean isImportant(ItemStack stack) {
-    return stack.is(Items.TOTEM_OF_UNDYING)
-        || stack.is(Items.END_CRYSTAL)
-        || stack.is(Items.ENCHANTED_GOLDEN_APPLE)
-        || stack.is(Items.MACE);
+  public static Integer colorFor(ItemStack stack, VisualProfile profile) {
+    if (stack.isEmpty()) return null;
+    String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+    return colorForId(id, profile);
+  }
+
+  public static Integer colorForId(String id, VisualProfile profile) {
+    if (profile == null || profile.inventoryHighlightColors == null) return null;
+    return profile.inventoryHighlightColors.get(id);
   }
 }
